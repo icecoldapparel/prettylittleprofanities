@@ -187,7 +187,8 @@
         font: var(--type-small);
       }
       .x-nudge .x-textbtn { font: var(--type-body-strong); color: var(--x-pink-text); text-decoration-color: currentColor; }
-      .x-cartspace { height: 110px; }
+      .x-cart__hint { font: var(--type-caption); color: var(--text-secondary); text-align: right; margin-top: -4px; padding-right: 4px; }
+      .x-cartspace { height: 130px; }
       @media (max-width: 599px) {
         .x-cart { padding-left: 14px; }
         .x-cart .x-cta { padding: 0 16px; }
@@ -275,6 +276,7 @@
               <div>
                 <h3>Pay securely with PayPal</h3>
                 <p>Card or PayPal balance. No PayPal account needed.</p>
+                <p>After paying, tap “Return to Merchant” on PayPal's confirmation screen to get your downloads.</p>
               </div>
             </article>
             <article class="step">
@@ -428,6 +430,10 @@
           <div class="head"><h2>Questions, answered.</h2></div>
           <div class="cards">
             <div>
+              <h3>Where are my downloads?</h3>
+              <p>Right after you pay, tap “Return to Merchant” on PayPal's confirmation screen and your download buttons appear. Missed it? Email <a class="link" href="mailto:cusetreasures@icloud.com">cusetreasures@icloud.com</a> with your PayPal receipt and we'll send your pages.</p>
+            </div>
+            <div>
               <h3>Is this physical?</h3>
               <p>No, it's an instant digital download (PDF).</p>
             </div>
@@ -481,6 +487,7 @@
         <button class="x-textbtn x-cart__clear" type="button" id="cart-clear" hidden>Clear</button>
         <button class="x-cta" type="button" id="pay" disabled>Pay with PayPal</button>
       </div>
+      <p class="x-cart__hint">After paying, tap “Return to Merchant” for your downloads.</p>
     </div>
 
     <dialog class="x-lightbox" id="lightbox" aria-label="Page preview">
