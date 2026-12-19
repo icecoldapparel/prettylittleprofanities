@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pretty Little Profanities — Sweary Adult Coloring Pages</title>
+    <meta name="description" content="Printable sweary adult coloring pages. Pick single pages or get the whole 20-page book. Pay with PayPal, download instantly." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-pink: light-dark(#d63384, #f37ab5);
+        --x-pink-ink: light-dark(#ffffff, #1d1d1f);
+        --x-pink-text: light-dark(#b0216a, #f598c4);
+        --x-pink-soft: color-mix(in srgb, var(--x-pink) 12%, var(--fill-primary-on));
+      }
+      [hidden] { display: none !important; }
+
+      /* Primary pink capsule, shaped like the kit's primary button */
+      .x-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: var(--r-pill);
+        background: var(--x-pink);
+        color: var(--x-pink-ink);
+        font: var(--type-body-strong);
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: box-shadow var(--dur-quick) ease, transform var(--dur-quick) ease, opacity var(--dur-quick) ease;
+      }
+      .x-cta:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-cta:active { transform: scale(0.97); }
+      .x-cta.x-pulse { animation: x-pulse 0.9s var(--ease-out) 2; }
+      @keyframes x-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--x-pink) 30%, transparent); } }
+      @media (prefers-reduced-motion: reduce) { .x-cta.x-pulse { animation: none; } }
+      .x-cta:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }
+
+      /* Hero: copy beside the portrait cover */
+      .x-hero {
+        display: grid;
+        gap: clamp(20px, 4vw, 40px);
+        padding: clamp(20px, 4vw, 48px);
+        border-radius: var(--r-xl);
+        background: var(--x-pink-soft);
+      }
+      .x-hero__copy { display: grid; gap: 14px; align-content: center; min-width: 0; }
+      .x-hero__eyebrow { font: var(--type-tag); color: var(--x-pink-text); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-hero h1 { font: var(--type-display); color: var(--text-primary); }
+      .x-hero__sub { font: var(--type-lede); max-width: 34ch; }
+      .x-hero__meta { font: var(--type-small); color: var(--text-secondary); }
+      .x-hero .callout { margin-top: 6px; }
+      .x-hero__cover { margin: 0; justify-self: center; width: min(100%, 360px); }
+      .x-hero__cover img { display: block; width: 100%; height: auto; border-radius: var(--r-m); box-shadow: var(--hark-shadow); }
+      @media (min-width: 761px) {
+        .x-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+      }
+
+      /* Cancel note */
+      .x-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 4px 4px 16px;
+        border-radius: var(--r-m);
+        background: var(--x-pink-soft);
+        border: 1px solid var(--stroke-primary);
+        font: var(--type-label);
+      }
+      .x-note p { flex: 1; }
+      .x-close {
+        flex: none;
+        width: var(--tap);
+        height: var(--tap);
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .x-close:hover { background: var(--hover-wash); }
+
+      /* Product grid */
+      .x-gridbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font: var(--type-small); color: var(--text-secondary); }
+      .x-textbtn {
+        min-height: var(--tap);
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        color: var(--text-primary);
+        font: var(--type-label);
+        text-decoration: underline;
+        text-decoration-color: var(--stroke-primary);
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .x-textbtn:hover { text-decoration-color: currentColor; }
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      @media (min-width: 600px) { .x-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; } }
+      .x-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px 8px 10px;
+        border-radius: var(--r-l);
+        background: var(--fill-tertiary);
+        border: 2px solid transparent;
+        transition: border-color var(--dur-quick) ease;
+      }
+      .x-card.is-added { border-color: var(--x-pink); }
+      .x-card__zoom {
+        display: block;
+        padding: 0;
+        border: 0;
+        border-radius: var(--r-m);
+        overflow: hidden;
+        background: #fff;
+        cursor: zoom-in;
+      }
+      .x-card__zoom img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 768; object-fit: cover; }
+      .x-card__body { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px; flex: 1; }
+      .x-card__body h3 { font: var(--type-body-strong); min-width: 0; }
+      .x-card__body h3 small { display: block; font: var(--type-caption); color: var(--text-secondary); }
+      .x-card__price { font: var(--type-label); color: var(--text-secondary); flex: none; }
+      .x-add {
+        min-height: var(--tap);
+        padding: 0 14px;
+        border-radius: var(--r-pill);
+        border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-label);
+        cursor: pointer;
+        transition: background var(--dur-quick) ease, color var(--dur-quick) ease;
+      }
+      .x-add:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-add[aria-pressed="true"] { background: var(--x-pink); border-color: var(--x-pink); color: var(--x-pink-ink); }
+
+      /* Sticky cart bar */
+      .x-cart {
+        position: fixed;
+        left: 50%;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        transform: translateX(-50%);
+        z-index: 30;
+        width: min(720px, calc(100% - 24px));
+        display: grid;
+        gap: 8px;
+        padding: 10px 10px 10px 18px;
+        border-radius: var(--r-l);
+        background: var(--mat-agent);
+        -webkit-backdrop-filter: var(--hark-blur);
+        backdrop-filter: var(--hark-blur);
+        border: 1px solid var(--stroke-composer);
+        box-shadow: var(--hark-shadow);
+      }
+      .x-cart__row { display: flex; align-items: center; gap: 12px; }
+      .x-cart__info { flex: 1; min-width: 0; display: grid; }
+      .x-cart__count { font: var(--type-label); color: var(--text-secondary); }
+      .x-cart__total { font: var(--type-heading); color: var(--text-primary); }
+      .x-cart__total s { font: var(--type-label); color: var(--text-secondary); margin-left: 6px; }
+      .x-cart__clear { font: var(--type-caption); min-width: var(--tap); }
+      .x-nudge {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 4px 4px 4px 12px;
+        border-radius: var(--r-s);
+        background: var(--x-pink-soft);
+        font: var(--type-small);
+      }
+      .x-nudge .x-textbtn { font: var(--type-body-strong); color: var(--x-pink-text); text-decoration-color: currentColor; }
+      .x-cartspace { height: 110px; }
+      @media (max-width: 599px) {
+        .x-cart { padding-left: 14px; }
+        .x-cart .x-cta { padding: 0 16px; }
+      }
+
+      /* Thank-you view */
+      .x-dl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+      .x-dl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 72px;
+        padding: 14px 20px;
+        border-radius: var(--r-l);
+        background: var(--x-pink);
+        color: var(--x-pink-ink);
+        text-decoration: none;
+        transition: box-shadow var(--dur-quick) ease, transform var(--dur-quick) ease;
+      }
+      .x-dl:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-dl:active { transform: scale(0.98); }
+      .x-dl strong { font: var(--type-body-strong); }
+      .x-dl span { font: var(--type-label); white-space: nowrap; }
+
+      /* Lightbox */
+      .x-lightbox {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        max-width: min(92vw, 640px);
+        max-height: 94vh;
+        overflow: visible;
+      }
+      .x-lightbox::backdrop { background: rgb(0 0 0 / 0.78); }
+      .x-lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+      .x-lightbox img { display: block; max-width: 100%; max-height: 82vh; width: auto; height: auto; border-radius: var(--r-m); background: #fff; }
+      .x-lightbox figcaption { font: var(--type-body-strong); color: var(--text-primary); background: var(--fill-primary-on); padding: 6px 14px; border-radius: var(--r-pill); }
+      .x-lightbox .x-close { position: absolute; top: -8px; right: -8px; background: var(--fill-primary-on); color: var(--text-primary); box-shadow: var(--hark-shadow); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto id="nav"></header>
+      <main class="main">
+        <div class="x-note" id="cancel-note" role="status" hidden>
+          <p>Checkout cancelled, your picks are still here.</p>
+          <button class="x-close" type="button" id="cancel-close" aria-label="Dismiss">×</button>
+        </div>
+
+        <section class="x-hero" data-shop>
+          <div class="x-hero__copy">
+            <p class="x-hero__eyebrow">Sweary adult coloring pages · 18+</p>
+            <h1>Pretty Little Profanities</h1>
+            <p class="x-hero__sub">Sweet designs. Filthy mouths. Printable stress relief for grown-ups.</p>
+            <p class="x-hero__meta">20 printable PDF pages · US Letter · instant download</p>
+            <aside class="callout" aria-label="Best value">
+              <p class="callout__head">Best value</p>
+              <p class="callout__lead"><strong>All 20 pages plus the cover, in one PDF.</strong> Pay with PayPal and download straight away.</p>
+              <div class="links">
+                <button class="x-cta" type="button" id="buy-book">Get the whole book — $15</button>
+                <a class="btn" href="#pages">Pick your pages</a>
+              </div>
+            </aside>
+          </div>
+          <figure class="x-hero__cover">
+            <img src="cover-small.jpg" alt="Pretty Little Profanities book cover with four sample pages" width="850" height="1100" />
+          </figure>
+        </section>
+
+        <section class="section" id="how" data-nav="How" data-shop>
+          <div class="head">
+            <h2>Pick, pay, print. Three steps.</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Pick</p></div>
+              <div>
+                <h3>Choose single pages or grab the whole book</h3>
+                <p>Tap Add on the pages you love, or take all 20 at once.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">Pay</p></div>
+              <div>
+                <h3>Pay securely with PayPal</h3>
+                <p>Card or PayPal balance. No PayPal account needed.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Print</p></div>
+              <div>
+                <h3>Download instantly and print</h3>
+                <p>Sized for US Letter (8.5×11) paper. Print as many times as you like for personal use.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="pricing" data-nav="Pricing" data-shop>
+          <div class="head">
+            <h2>The more you pick, the less each page costs.</h2>
+            <p class="head__sub">The cart works out the best price for you.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Single pages</h3>
+              <p class="quote">$2 each</p>
+              <p>Pick exactly the ones you want.</p>
+            </div>
+            <div>
+              <h3>Bundle deal</h3>
+              <p class="quote">$1.50 each</p>
+              <p>Choose 8 or more pages and every page drops to $1.50.</p>
+            </div>
+            <div>
+              <h3>Whole book <span class="dot">Best value</span></h3>
+              <p class="quote">$15</p>
+              <p>All 20 pages plus the cover, in one PDF. If your picks would cost $15 or more, the cart offers the whole book instead.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pages" data-nav="Pages" data-shop>
+          <div class="head">
+            <h2>Twenty pages, every one a mood.</h2>
+            <p class="head__sub">Tap a preview to see it bigger. Previews are watermarked; your PDFs are not.</p>
+          </div>
+          <div class="x-gridbar">
+            <span id="grid-status">0 of 20 selected</span>
+            <button class="x-textbtn" type="button" id="select-all">Select all</button>
+          </div>
+          <div class="x-grid" id="grid">
+            <article class="x-card" data-id="01">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Well, Fuck"><img src="previews/pg01.jpg" alt="Well, Fuck coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Well, Fuck<small>Page 01</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Well, Fuck">Add</button>
+            </article>
+            <article class="x-card" data-id="02">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Calm The Fuck Down"><img src="previews/pg02.jpg" alt="Calm The Fuck Down coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Calm The Fuck Down<small>Page 02</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Calm The Fuck Down">Add</button>
+            </article>
+            <article class="x-card" data-id="03">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Bitch, Please"><img src="previews/pg03.jpg" alt="Bitch, Please coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Bitch, Please<small>Page 03</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Bitch, Please">Add</button>
+            </article>
+            <article class="x-card" data-id="04">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Not Today, Satan"><img src="previews/pg04.jpg" alt="Not Today, Satan coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Not Today, Satan<small>Page 04</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Not Today, Satan">Add</button>
+            </article>
+            <article class="x-card" data-id="05">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Shit Happens"><img src="previews/pg05.jpg" alt="Shit Happens coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Shit Happens<small>Page 05</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Shit Happens">Add</button>
+            </article>
+            <article class="x-card" data-id="06">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Hot Mess"><img src="previews/pg06.jpg" alt="Hot Mess coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Hot Mess<small>Page 06</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Hot Mess">Add</button>
+            </article>
+            <article class="x-card" data-id="07">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Holy Shit"><img src="previews/pg07.jpg" alt="Holy Shit coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Holy Shit<small>Page 07</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Holy Shit">Add</button>
+            </article>
+            <article class="x-card" data-id="08">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Fuck Off, I&#x27;m Coloring"><img src="previews/pg08.jpg" alt="Fuck Off, I&#x27;m Coloring coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Fuck Off, I&#x27;m Coloring<small>Page 08</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Fuck Off, I&#x27;m Coloring">Add</button>
+            </article>
+            <article class="x-card" data-id="09">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Kiss My Ass"><img src="previews/pg09.jpg" alt="Kiss My Ass coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Kiss My Ass<small>Page 09</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Kiss My Ass">Add</button>
+            </article>
+            <article class="x-card" data-id="10">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Sassy As Fuck"><img src="previews/pg10.jpg" alt="Sassy As Fuck coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Sassy As Fuck<small>Page 10</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Sassy As Fuck">Add</button>
+            </article>
+            <article class="x-card" data-id="11">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Bullshit"><img src="previews/pg11.jpg" alt="Bullshit coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Bullshit<small>Page 11</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Bullshit">Add</button>
+            </article>
+            <article class="x-card" data-id="12">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Oh Hell No"><img src="previews/pg12.jpg" alt="Oh Hell No coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Oh Hell No<small>Page 12</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Oh Hell No">Add</button>
+            </article>
+            <article class="x-card" data-id="13">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Petty As Fuck"><img src="previews/pg13.jpg" alt="Petty As Fuck coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Petty As Fuck<small>Page 13</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Petty As Fuck">Add</button>
+            </article>
+            <article class="x-card" data-id="14">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Shitshow"><img src="previews/pg14.jpg" alt="Shitshow coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Shitshow<small>Page 14</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Shitshow">Add</button>
+            </article>
+            <article class="x-card" data-id="15">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Badass Bitch"><img src="previews/pg15.jpg" alt="Badass Bitch coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Badass Bitch<small>Page 15</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Badass Bitch">Add</button>
+            </article>
+            <article class="x-card" data-id="16">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Fuckity Fuck Fuck"><img src="previews/pg16.jpg" alt="Fuckity Fuck Fuck coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Fuckity Fuck Fuck<small>Page 16</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Fuckity Fuck Fuck">Add</button>
+            </article>
+            <article class="x-card" data-id="17">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Smartass"><img src="previews/pg17.jpg" alt="Smartass coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Smartass<small>Page 17</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Smartass">Add</button>
+            </article>
+            <article class="x-card" data-id="18">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Damn Right"><img src="previews/pg18.jpg" alt="Damn Right coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Damn Right<small>Page 18</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Damn Right">Add</button>
+            </article>
+            <article class="x-card" data-id="19">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Fuck This Shit"><img src="previews/pg19.jpg" alt="Fuck This Shit coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Fuck This Shit<small>Page 19</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Fuck This Shit">Add</button>
+            </article>
+            <article class="x-card" data-id="20">
+              <button class="x-card__zoom" type="button" aria-label="Enlarge Bless Your Fucking Heart"><img src="previews/pg20.jpg" alt="Bless Your Fucking Heart coloring page preview" width="520" height="666" loading="lazy" /></button>
+              <div class="x-card__body"><h3>Bless Your Fucking Heart<small>Page 20</small></h3><p class="x-card__price">$2</p></div>
+              <button class="x-add" type="button" aria-pressed="false" aria-label="Add Bless Your Fucking Heart">Add</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="faq" data-nav="FAQ" data-shop>
+          <div class="head"><h2>Questions, answered.</h2></div>
+          <div class="cards">
+            <div>
+              <h3>Is this physical?</h3>
+              <p>No, it's an instant digital download (PDF).</p>
+            </div>
+            <div>
+              <h3>What paper?</h3>
+              <p>Any printer paper works; cardstock is best for markers.</p>
+            </div>
+            <div>
+              <h3>Can I share it?</h3>
+              <p>Personal use only. Please don't resell or share the files.</p>
+            </div>
+            <div>
+              <h3>Didn't get your download?</h3>
+              <p>Email <a class="link" href="mailto:cusetreasures@icloud.com">cusetreasures@icloud.com</a> with your PayPal receipt and we'll send it.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="thanks" hidden>
+          <div class="head">
+            <p class="head__eyebrow">Payment complete</p>
+            <h2>Thank you! Your pages are ready.</h2>
+            <p class="head__sub" id="thanks-sub">Tap each button to save your PDF.</p>
+          </div>
+          <div class="x-dl-list" id="dl-list"></div>
+          <div class="prose">
+            <p>Save them now. Print on US Letter (8.5×11). Lost your files? Email <a class="link" href="mailto:cusetreasures@icloud.com">cusetreasures@icloud.com</a> with your PayPal receipt.</p>
+          </div>
+          <div class="links"><a class="btn" href="./" id="back-shop">Back to the shop</a></div>
+        </section>
+      </main>
+
+      <div class="x-cartspace" id="cartspace" aria-hidden="true"></div>
+
+      <footer class="foot">
+        <p>18+ humor. © 2026 Pretty Little Profanities. Contact <a class="link" href="mailto:cusetreasures@icloud.com">cusetreasures@icloud.com</a></p>
+        <nav aria-label="Back to sections" data-auto></nav>
+      </footer>
+    </div>
+
+    <div class="x-cart" id="cart" role="region" aria-label="Your cart">
+      <div class="x-nudge" id="nudge" hidden>
+        <span>Your picks hit $15. <strong>Get all 20 for $15 instead.</strong></span>
+        <button class="x-textbtn" type="button" id="switch-book">Switch to whole book</button>
+      </div>
+      <div class="x-cart__row">
+        <div class="x-cart__info" aria-live="polite">
+          <span class="x-cart__count" id="cart-count">No pages selected</span>
+          <span class="x-cart__total"><span id="cart-total">$0.00</span><s id="cart-was" hidden></s></span>
+        </div>
+        <button class="x-textbtn x-cart__clear" type="button" id="cart-clear" hidden>Clear</button>
+        <button class="x-cta" type="button" id="pay" disabled>Pay with PayPal</button>
+      </div>
+    </div>
+
+    <dialog class="x-lightbox" id="lightbox" aria-label="Page preview">
+      <button class="x-close" type="button" id="lb-close" aria-label="Close preview">×</button>
+      <figure><div id="lb-img"></div><figcaption id="lb-cap"></figcaption></figure>
+    </dialog>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var SITE = "https://mlsrchl87.github.io/prettylittleprofanities/";
+        var PAYPAL = "https://www.paypal.com/cgi-bin/webscr";
+        var SELLER = "cusetreasures@icloud.com";
+        var BOOK = { title: "Whole book (20 pages + cover)", file: "files/plp-full-book-6001ccb91a.pdf" };
+        var PAGES = [
+          ["01", "Well, Fuck", "files/plp-01-5522f9f262.pdf"],
+          ["02", "Calm The Fuck Down", "files/plp-02-f6cd1de011.pdf"],
+          ["03", "Bitch, Please", "files/plp-03-2557fdfc2a.pdf"],
+          ["04", "Not Today, Satan", "files/plp-04-86c8281d69.pdf"],
+          ["05", "Shit Happens", "files/plp-05-4a11570ea7.pdf"],
+          ["06", "Hot Mess", "files/plp-06-262ca8a0ec.pdf"],
+          ["07", "Holy Shit", "files/plp-07-00ab3056af.pdf"],
+          ["08", "Fuck Off, I'm Coloring", "files/plp-08-af8e102afa.pdf"],
+          ["09", "Kiss My Ass", "files/plp-09-bc472a9ea9.pdf"],
+          ["10", "Sassy As Fuck", "files/plp-10-68c30e11e4.pdf"],
+          ["11", "Bullshit", "files/plp-11-a21299a75e.pdf"],
+          ["12", "Oh Hell No", "files/plp-12-fe88f705db.pdf"],
+          ["13", "Petty As Fuck", "files/plp-13-b3db08801d.pdf"],
+          ["14", "Shitshow", "files/plp-14-c23a67d416.pdf"],
+          ["15", "Badass Bitch", "files/plp-15-8433eec95d.pdf"],
+          ["16", "Fuckity Fuck Fuck", "files/plp-16-18e1d2dc8f.pdf"],
+          ["17", "Smartass", "files/plp-17-4ed32bdae2.pdf"],
+          ["18", "Damn Right", "files/plp-18-fd8217726c.pdf"],
+          ["19", "Fuck This Shit", "files/plp-19-0168be93fd.pdf"],
+          ["20", "Bless Your Fucking Heart", "files/plp-20-42cc0994f9.pdf"],
+        ].map(function (p) { return { id: p[0], title: p[1], file: p[2] }; });
+        var byId = {};
+        PAGES.forEach(function (p) { byId[p.id] = p; });
+
+        var $ = function (id) { return document.getElementById(id); };
+        var params = new URLSearchParams(location.search);
+        var sel = new Set();
+        var book = false;
+
+        function money(v) { return "$" + v.toFixed(2); }
+        function sortedIds() { return Array.from(sel).sort(); }
+        function rawTotal() { var n = sel.size; return n * (n >= 8 ? 1.5 : 2); }
+        function amount() { return book ? 15 : Math.min(rawTotal(), 15); }
+        function parseIds(k) {
+          var seen = new Set();
+          return String(k || "").split("-").filter(function (id) {
+            if (!byId[id] || seen.has(id)) return false;
+            seen.add(id);
+            return true;
+          }).sort();
+        }
+
+        /* ---------- Thank-you view ---------- */
+        if (params.get("thanks") === "1") {
+          document.querySelectorAll("[data-shop]").forEach(function (el) { el.hidden = true; });
+          ["cart", "cartspace"].forEach(function (id) { $(id).hidden = true; });
+          $("nav").style.display = "none";
+          var footNav = document.querySelector(".foot nav");
+          if (footNav) footNav.style.display = "none";
+          $("thanks").hidden = false;
+          $("back-shop").setAttribute("href", location.pathname);
+          var k = params.get("k") || "";
+          var items = k === "book" ? [BOOK] : parseIds(k).map(function (id) { return byId[id]; });
+          var list = $("dl-list");
+          items.forEach(function (it) {
+            var a = document.createElement("a");
+            a.className = "x-dl";
+            a.href = it.file;
+            a.setAttribute("download", "");
+            var t = document.createElement("strong");
+            t.textContent = it.title;
+            var s = document.createElement("span");
+            s.textContent = "Download PDF ↓";
+            a.appendChild(t);
+            a.appendChild(s);
+            list.appendChild(a);
+          });
+          $("thanks-sub").textContent = items.length
+            ? (items.length === 1 ? "Tap the button to save your PDF." : "Tap each button to save your " + items.length + " PDFs.")
+            : "We couldn't find your pages in this link. Email " + SELLER + " with your PayPal receipt and we'll send them.";
+          document.title = "Thank you! Your pages are ready — Pretty Little Profanities";
+          return;
+        }
+
+        /* ---------- Shop view ---------- */
+        var cards = Array.from(document.querySelectorAll(".x-card"));
+
+        function render() {
+          var n = book ? 20 : sel.size;
+          cards.forEach(function (card) {
+            var on = book || sel.has(card.dataset.id);
+            var btn = card.querySelector(".x-add");
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.textContent = book ? "In the book ✓" : on ? "Added ✓" : "Add";
+            card.classList.toggle("is-added", on);
+          });
+          $("grid-status").textContent = book ? "Whole book selected" : n + " of 20 selected";
+          $("select-all").textContent = book || n === 20 ? "Clear selection" : "Select all";
+
+          var count;
+          if (book) count = "Whole book · 20 pages + cover";
+          else if (!n) count = "No pages selected";
+          else if (n >= 8) count = n + " pages · bundle $1.50 each";
+          else count = n + (n === 1 ? " page" : " pages") + " · $2 each" + (n >= 5 ? " · add " + (8 - n) + " more for $1.50 each" : "");
+          $("cart-count").textContent = count;
+          $("cart-total").textContent = money(amount());
+          var raw = rawTotal();
+          var was = $("cart-was");
+          was.hidden = book || raw <= 15;
+          was.textContent = money(raw);
+          $("nudge").hidden = book || raw < 15;
+          $("pay").disabled = !book && n === 0;
+          $("cart-clear").hidden = !book && n === 0;
+        }
+
+        function toggle(id) {
+          if (book) {
+            book = false;
+            sel = new Set(PAGES.map(function (p) { return p.id; }));
+            sel.delete(id);
+          } else if (sel.has(id)) sel.delete(id);
+          else sel.add(id);
+          render();
+        }
+
+        function pay() {
+          if (!book && !sel.size) return;
+          var ids = sortedIds();
+          var code = book ? "book" : ids.join("-");
+          var name = book
+            ? "Pretty Little Profanities - Whole Book (20 pages)"
+            : "Pretty Little Profanities - " + ids.length + (ids.length === 1 ? " page: " : " pages: ") + ids.join(",");
+          var fields = {
+            cmd: "_xclick",
+            business: SELLER,
+            item_name: name,
+            amount: amount().toFixed(2),
+            currency_code: "USD",
+            no_shipping: "1",
+            no_note: "1",
+            rm: "1",
+            charset: "utf-8",
+            "return": SITE + "?thanks=1&k=" + code,
+            cancel_return: SITE + "?cancel=1&k=" + code,
+          };
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = PAYPAL;
+          form.target = "_top";
+          form.acceptCharset = "utf-8";
+          Object.keys(fields).forEach(function (key) {
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = key;
+            input.value = fields[key];
+            form.appendChild(input);
+          });
+          document.body.appendChild(form);
+          var btn = $("pay");
+          btn.disabled = true;
+          btn.textContent = "Opening PayPal…";
+          form.submit();
+          setTimeout(function () { btn.textContent = "Pay with PayPal"; render(); form.remove(); }, 4000);
+        }
+
+        $("grid").addEventListener("click", function (e) {
+          var card = e.target.closest(".x-card");
+          if (!card) return;
+          if (e.target.closest(".x-add")) toggle(card.dataset.id);
+          else if (e.target.closest(".x-card__zoom")) openLightbox(card);
+        });
+        $("select-all").addEventListener("click", function () {
+          if (book || sel.size === 20) { book = false; sel.clear(); }
+          else sel = new Set(PAGES.map(function (p) { return p.id; }));
+          render();
+        });
+        $("switch-book").addEventListener("click", function () { book = true; sel.clear(); render(); });
+        $("cart-clear").addEventListener("click", function () { book = false; sel.clear(); render(); });
+        $("pay").addEventListener("click", pay);
+        $("buy-book").addEventListener("click", function () {
+          book = true;
+          sel.clear();
+          render();
+          var payBtn = $("pay");
+          payBtn.focus({ preventScroll: true });
+          payBtn.classList.remove("x-pulse");
+          void payBtn.offsetWidth;
+          payBtn.classList.add("x-pulse");
+        });
+
+        /* Lightbox */
+        var lb = $("lightbox");
+        function openLightbox(card) {
+          var src = card.querySelector(".x-card__zoom img");
+          var img = src.cloneNode(false);
+          img.removeAttribute("loading");
+          var holder = $("lb-img");
+          while (holder.firstChild) holder.removeChild(holder.firstChild);
+          holder.appendChild(img);
+          $("lb-cap").textContent = byId[card.dataset.id].title;
+          if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+        }
+        function closeLightbox() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
+        $("lb-close").addEventListener("click", closeLightbox);
+        lb.addEventListener("click", function (e) { if (e.target === lb || e.target.closest("figure")) closeLightbox(); });
+
+        /* Cancelled checkout: bring the picks back */
+        if (params.get("cancel") === "1") {
+          $("cancel-note").hidden = false;
+          var back = params.get("k");
+          if (back === "book") book = true;
+          else parseIds(back).forEach(function (id) { sel.add(id); });
+        }
+        $("cancel-close").addEventListener("click", function () { $("cancel-note").hidden = true; });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
